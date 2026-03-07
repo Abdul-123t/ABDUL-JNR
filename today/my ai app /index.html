@@ -136,7 +136,7 @@
             <!-- Right: Text Content -->
             <div class="about-text reveal-right">
                 <h2 class="section-title">Powering Your World With <span>Excellence</span></h2>
-                <p>Oluwamilare Electrical & Solar Services is a trusted provider of high-quality energy and security
+                <p>Oluwamdamilare Electrical & Solar Services is a trusted provider of high-quality energy and security
                     solutions based in Ikangba Seico School, beside Yisade Hall, ijebu ode , ogunstate, Nigeria.</p>
                 <p>We believe in delivering safe, efficient, and affordable electrical work. With a passion for
                     sustainable energy and pristine electrical engineering, our CEO founded this company to bring
@@ -277,12 +277,11 @@
     <section class="projects section-padding" id="projects">
         <div class="container">
             <div class="text-center reveal">
-                <h2 class="section-title">Recent Projects in <span>Lagos</span></h2>
+                <h2 class="section-title">Recent Projects</h2>
                 <p class="section-subtitle">Real results from residential and commercial installations across the
                     region.</p>
             </div>
             <div class="gallery-grid">
-                <!-- Project 1: Maintenance -->
                 <div class="gallery-item reveal">
                     <div class="gallery-image-wrapper">
                         <img src="assets/images/proj_maintenance.jpg" alt="Solar Panel Maintenance" loading="lazy"
@@ -384,7 +383,7 @@
                 <!-- Project 10: AC/DC Pump Controller -->
                 <div class="gallery-item reveal" style="transition-delay: 900ms;">
                     <div class="gallery-image-wrapper">
-                        <img src="assets/images/proj_pump_controller.jpg" alt="Pump Controller" loading="lazy"
+                        <img src="assets/images/proj_pump_controller.png" alt="Pump Controller" loading="lazy"
                             style="width: 100%; height: 100%; object-fit: cover;">
                     </div>
                     <div class="gallery-info">
@@ -415,7 +414,8 @@
                     </div>
                 </div>
             </div>
-            <div class="section-cta reveal">
+            <div class="section-cta reveal"
+                style="margin-top: 80px; padding-top: 40px; border-top: 1px solid rgba(255, 215, 0, 0.1);">
                 <a href="https://wa.me/2348101182084" target="_blank" class="btn btn-whatsapp">Chat With Us For Your
                     Project</a>
                 <a href="#contact" class="btn btn-outline">Request a Quote</a>
@@ -529,18 +529,23 @@
                 </div>
 
                 <div class="contact-form-wrapper reveal-right">
-                    <form class="contact-form" id="contactForm">
+                    <form class="contact-form" id="contactForm"
+                        action="https://formsubmit.co/ajax/Oladunjoyeoluwadamilare23@gmail.com" method="POST">
                         <div class="form-group">
                             <label for="name">Your Name</label>
-                            <input type="text" id="name" required placeholder="John Doe">
+                            <input type="text" id="name" name="name" required placeholder="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" required placeholder="john@example.com">
                         </div>
                         <div class="form-group">
                             <label for="phone">Phone Number</label>
-                            <input type="tel" id="phone" required placeholder="070...">
+                            <input type="tel" id="phone" name="phone" required placeholder="070...">
                         </div>
                         <div class="form-group">
                             <label for="service">Service Required</label>
-                            <select id="service">
+                            <select id="service" name="service">
                                 <option value="general">General Electrical Work</option>
                                 <option value="solar">Solar & Inverter</option>
                                 <option value="cctv">CCTV Installation</option>
@@ -549,8 +554,13 @@
                         </div>
                         <div class="form-group">
                             <label for="message">Message</label>
-                            <textarea id="message" rows="4" required placeholder="How can we help you?"></textarea>
+                            <textarea id="message" name="message" rows="4" required
+                                placeholder="How can we help you?"></textarea>
                         </div>
+                        <!-- FormSubmit Configuration -->
+                        <input type="hidden" name="_subject" value="New Quote Request from Website">
+                        <input type="hidden" name="_template" value="table">
+                        <input type="hidden" name="_captcha" value="false">
                         <button type="submit" class="btn btn-primary btn-block">Send Request</button>
                     </form>
                 </div>

@@ -57,13 +57,13 @@ document.addEventListener('DOMContentLoaded', () => {
         revealObserver.observe(el);
     });
 
-    // 5. Form Submission Handling (Prevent Default for Template)
+    // 5. Form Submission Handling (FormSubmit AJAX)
     const contactForm = document.getElementById('contactForm');
     if (contactForm) {
-        contactForm.addEventListener('submit', (e) => {
+        contactForm.addEventListener('submit', function (e) {
             e.preventDefault();
 
-            // Get button to show loading/success state
+            // Get button to show loading state
             const btn = contactForm.querySelector('button[type="submit"]');
             const originalText = btn.textContent;
 
@@ -71,23 +71,57 @@ document.addEventListener('DOMContentLoaded', () => {
             btn.style.opacity = '0.8';
             btn.disabled = true;
 
-            // Simulate form submission delay
-            setTimeout(() => {
-                btn.textContent = 'Message Sent Successfully!';
-                btn.style.backgroundColor = '#25D366'; // WhatsApp green for success
-                btn.style.color = '#fff';
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData.entries());
 
-                contactForm.reset();
+            fetch(this.action, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify(data)
+            })
+                .then(response => response.json())
+                .then(data => {
+                    // Check for both string "true" and boolean true
+                    if (data.success === "true" || data.success === true) {
+                        btn.textContent = 'Quote Request Sent!';
+                        btn.style.backgroundColor = '#25D366'; // WhatsApp green for success
+                        btn.style.color = '#fff';
+                        contactForm.reset();
+                    } else {
+                        console.error('Submission failed:', data);
+                        btn.textContent = 'Action Required: Check Email';
+                        btn.style.backgroundColor = '#ff4b2b';
+                        const originalBtnText = originalText;
+                        // Provide more context if it's an activation issue
+                        if (data.message && data.message.includes('activate')) {
+                            alert("Please check your email and click the 'Activate Form' button from FormSubmit to enable the form!");
+                        }
+                    }
 
-                // Revert back after 3 seconds
-                setTimeout(() => {
-                    btn.textContent = originalText;
-                    btn.style.backgroundColor = '';
-                    btn.style.color = '';
-                    btn.style.opacity = '1';
-                    btn.disabled = false;
-                }, 3000);
-            }, 1500);
+                    // Revert button back after 6 seconds
+                    setTimeout(() => {
+                        btn.textContent = originalText;
+                        btn.style.backgroundColor = '';
+                        btn.style.color = '';
+                        btn.style.opacity = '1';
+                        btn.disabled = false;
+                    }, 6000);
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    btn.textContent = 'Submission Failed';
+                    btn.style.backgroundColor = '#ff4b2b';
+
+                    setTimeout(() => {
+                        btn.textContent = originalText;
+                        btn.style.backgroundColor = '';
+                        btn.style.opacity = '1';
+                        btn.disabled = false;
+                    }, 5000);
+                });
         });
     }
 
